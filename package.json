@@ -18,7 +18,11 @@
     "test": "npm run build && node --test tests/*.test.mjs",
     "build": "npm run clean && npm run tsc",
     "lint": "biome lint src --write",
-    "format": "biome format src --write"
+    "format": "biome format src --write",
+    "release": "node scripts/release.mjs",
+    "release:minor": "node scripts/release.mjs minor",
+    "release:patch": "node scripts/release.mjs patch",
+    "release:major": "node scripts/release.mjs major"
   },
   "dependencies": {
     "iconv-lite": "0.7.3",

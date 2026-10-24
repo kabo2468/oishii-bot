@@ -67,6 +67,27 @@ pnpm run build
 pnpm start
 ```
 
+## リリース
+
+変更をコミットした `develop` ブランチで実行します。
+
+```shell
+pnpm release:minor
+```
+
+`4.0.3` なら `4.1.0` になります。パッチ更新は `pnpm release:patch`、
+メジャー更新は `pnpm release:major`、バージョンを指定する場合は `pnpm release 4.1.0` を使います。
+
+コマンドはリモートを取得し、ブランチの分岐とタグの重複を確認してから、依存関係のインストールとテストを実行します。
+続けて `develop` を `master` にマージし、`pnpm version` でバージョン更新のコミットとタグを作成します。
+更新を `develop` にも反映し、`master`・`develop`・今回のタグを `origin` に atomic push します。
+タグの push により、GitHub Actions が Docker イメージを公開・署名・検証します。
+`master` に `develop` 未取り込みの変更がある場合は、先に `develop` に取り込んでください。
+
+途中で失敗すると停止します。ローカルに作成済みのコミットやタグは保持されます。
+push のみ失敗した場合は、原因を解消して、ログに表示された `git push --atomic ...` を再実行してください。
+バージョンを再度上げないよう、リリースコマンド自体の再実行は避けてください。
+
 ## config.json5
 
 ```json5
