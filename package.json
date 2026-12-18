@@ -52,5 +52,5 @@
     "bufferutil": "4.1.0",
     "utf-8-validate": "6.0.6"
   },
-  "packageManager": "pnpm@12.14.0"
+  "packageManager": "pnpm@12.29.0"
 }
