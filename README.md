@@ -16,7 +16,7 @@ Docker を使う場合は、[Docker](#docker) を参照してください。
 
 ### Node.js, pnpm, PostgreSQL をインストールする
 
-Node.js は v26.12.1 以降の v26 系を使用してください。Dockerではv26.12.1を使用しています。
+Node.js は v26.12.1 以降の v26 系を使用してください。Dockerではv26.15.1を使用しています。
 pnpmは`package.json`の`packageManager`で指定したバージョンを使用してください。
 
 OS によってインストール方法が異なるので、各自調べてください
@@ -24,10 +24,10 @@ OS によってインストール方法が異なるので、各自調べてく�
 pnpmが未導入の場合は、Linux・macOS・WSLでは[公式のスタンドアロンインストーラー](https://pnpm.io/installation#using-a-standalone-script)で導入してください。npmは不要です。
 
 ```shell
-curl -fsSL https://get.pnpm.io/install.sh | env PNPM_VERSION=12.14.0 sh -
+curl -fsSL https://get.pnpm.io/install.sh | env PNPM_VERSION=12.29.0 sh -
 ```
 
-導入後は新しいターミナルを開き、`pnpm --version`が`12.14.0`になっていることを確認してください。
+導入後は新しいターミナルを開き、`pnpm --version`が`12.29.0`になっていることを確認してください。
 
 ### MeCab をインストールする
 
@@ -66,6 +66,27 @@ pnpm run build
 ```shell
 pnpm start
 ```
+
+## リリース
+
+変更をコミットした `develop` ブランチで実行します。
+
+```shell
+pnpm release:minor
+```
+
+`4.0.3` なら `4.1.0` になります。パッチ更新は `pnpm release:patch`、
+メジャー更新は `pnpm release:major`、バージョンを指定する場合は `pnpm release 4.1.0` を使います。
+
+コマンドはリモートを取得し、ブランチの分岐とタグの重複を確認してから、依存関係のインストールとテストを実行します。
+続けて `develop` を `master` にマージし、`pnpm version` でバージョン更新のコミットとタグを作成します。
+更新を `develop` にも反映し、`master`・`develop`・今回のタグを `origin` に atomic push します。
+タグの push により、GitHub Actions が Docker イメージを公開・署名・検証します。
+`master` に `develop` 未取り込みの変更がある場合は、先に `develop` に取り込んでください。
+
+途中で失敗すると停止します。ローカルに作成済みのコミットやタグは保持されます。
+push のみ失敗した場合は、原因を解消して、ログに表示された `git push --atomic ...` を再実行してください。
+バージョンを再度上げないよう、リリースコマンド自体の再実行は避けてください。
 
 ## config.json5
 

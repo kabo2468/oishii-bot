@@ -1,12 +1,12 @@
 # ============================================
 # Base stage: Node.js with pnpm enabled
 # ============================================
-FROM node:26.12.1-trixie-slim AS base
+FROM node:26.15.1-trixie-slim@sha256:733cc443cf6497f7bbaa3e522c0367f36a806b53713eae68cbc28bfbc5e8849b AS base
 
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME/bin:$PATH"
 
-COPY --from=ghcr.io/pnpm/pnpm:12.14.0 /opt/pnpm /opt/pnpm
+COPY --from=ghcr.io/pnpm/pnpm:12.29.0@sha256:c1e1c5314d3d41c540c138073b33094f482ebbff3e8b6f80e3ad62157664377c /opt/pnpm /opt/pnpm
 RUN ln -s /opt/pnpm/pnpm /usr/local/bin/pnpm
 
 WORKDIR /app
@@ -47,7 +47,7 @@ RUN pnpm run build
 # ============================================
 # MeCab dictionary stage: Build neologd dictionary
 # ============================================
-FROM debian:trixie-slim AS mecab-builder
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS mecab-builder
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
