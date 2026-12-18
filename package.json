@@ -41,7 +41,7 @@
     "@biomejs/biome": "2.5.15",
     "@types/moji": "0.5.3",
     "@types/ms": "2.1.0",
-    "@types/node": "26.6.5",
+    "@types/node": "26.6.12",
     "@types/pg": "8.23.1",
     "@types/seedrandom": "3.0.8",
     "@types/ws": "8.18.2",
