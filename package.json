@@ -27,7 +27,7 @@
   "dependencies": {
     "iconv-lite": "0.7.3",
     "json5": "2.2.3",
-    "kysely": "0.29.9",
+    "kysely": "0.29.10",
     "memory-streams": "0.1.3",
     "mfm-js": "0.27.0",
     "moji": "0.5.1",
