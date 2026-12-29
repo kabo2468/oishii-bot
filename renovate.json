@@ -3,6 +3,9 @@
   "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
   "timezone": "Asia/Tokyo",
   "platformAutomerge": false,
+  "minimumReleaseAge": "3 days",
+  "minimumReleaseAgeBehaviour": "timestamp-required",
+  "prCreation": "not-pending",
   "separateMinorPatch": true,
   "ignoreDeps": ["ghcr.io/kabo2468/oishii-bot"],
   "packageRules": [
@@ -17,8 +20,6 @@
     },
     {
       "matchUpdateTypes": ["patch"],
-      "minimumReleaseAge": "3 days",
-      "minimumReleaseAgeBehaviour": "timestamp-required",
       "automerge": true
     },
     {
